@@ -1,8 +1,10 @@
 # Data science journey
 
+**[View the live portfolio and progress dashboard](https://arshddha.github.io/data-science-journey/)** · [How to submit a lesson](progress-tracker.md)
+
 I’m learning to answer business questions with code. My first question is simple. If a store sells more today, did it also earn more profit?
 
-[Day 1 · Python fundamentals](01-python-fundamentals/day-001-variables.ipynb) · [Progress log](progress-tracker.md)
+[Day 1 · Python fundamentals](01-python-fundamentals/day-001-variables.ipynb)
 
 **[Start Day 1 in Colab](https://colab.research.google.com/github/arshddha/data-science-journey/blob/82ad0c4e61a109326d6019c02a9c94736c964e51/01-python-fundamentals/day-001-variables.ipynb)** · Click **Copy to Drive**. Run the first example with **Shift + Enter**, then write your own three print statements.
 
