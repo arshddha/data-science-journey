@@ -1,0 +1,149 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arshdeep Dhaliwal · Applied Data Science</title>
+<meta name="description" content="A public record of applied data science practice, with Python, SQL, business analysis and machine learning notebooks.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#162d2b;font:15px/1.55 system-ui,sans-serif;--g:#006e57;--dim:#536964;--line:#dce3dd}a{color:var(--g);text-underline-offset:4px}button,select,input{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;padding:0}button:hover,a:hover{color:#008a68;text-decoration:underline}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dc8d3c;outline-offset:3px}main,header,footer{max-width:1160px;padding:0 32px;margin:auto}header,nav,.row,.legend,.meta,.filters,.links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding-block:23px;font-size:14px}nav a,header a{text-decoration:none;font-weight:600}header b{display:flex;align-items:center;gap:10px}.logo{display:grid;place-items:center;background:#133d35;color:white;border-radius:10px;width:38px;height:38px;letter-spacing:-1px}nav{gap:24px}.hero{background:#103b34;color:#f5faf5;padding:36px 40px;border-radius:22px;position:relative;isolation:isolate;overflow:hidden}.hero svg{position:absolute;right:-30px;top:0;width:43%;height:100%;z-index:-1}.tag{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}.hero .tag{color:#ace3c2}.hero p{color:#d3e8df;max-width:580px;margin:6px 0 20px}.hero a{color:white}.hero a.cta{background:#c4f5c9;padding:10px 16px;border-radius:9px;color:#103b34;font-weight:650;text-decoration:none}.hero a.cta:hover{background:white}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.055em;line-height:1.05;margin:14px 0}h2,h3,p{margin:0}h2{font-size:22px;letter-spacing:-.035em;line-height:1.25}h3{font-size:16px;letter-spacing:-.02em}.grid,.stats,.projects{display:grid;gap:16px;margin:16px 0}.grid{grid-template-columns:1.15fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}.projects{grid-template-columns:repeat(3,1fr)}.card,details{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}.stat{padding:19px 22px}.stat strong{font-size:34px;letter-spacing:-.05em;line-height:1.45;display:block;font-variant-numeric:tabular-nums}.stat strong small{font-size:18px;font-weight:400;letter-spacing:0}small,.sub,.meta,footer{font-size:13px;color:var(--dim)}.sub{margin:6px 0 14px}.legend{gap:12px;font-size:12px;color:var(--dim);margin-top:14px}.legend span{display:flex;align-items:center;gap:5px}.dot{width:10px;height:10px;display:inline-block;border-radius:3px}.s0{background:#e5ebe6}.s1{background:#f3bd67}.s2{background:#04785f}.mat{display:grid;grid-template-columns:26px repeat(26,1fr);gap:4px;margin-top:20px;align-items:center}.mat button{aspect-ratio:1;border-radius:3px;width:100%;min-height:14px}.mat button:hover{outline:2px solid #1b4036}.mat small{font:11px monospace;text-align:center}.mat .left{text-align:left}.track{height:5px;background:#e8eee9;border-radius:6px;overflow:hidden}.track i{display:block;background:var(--g);height:100%}.skill{display:block;width:100%;margin-top:13px;font-size:13px}.skill .row{margin-bottom:5px;gap:5px}.skill small{font-size:12px}.focus{background:#f4f7f4;border-radius:10px;padding:13px;margin-top:18px;font-size:14px}.focus a{display:inline-block;margin-top:4px}.pill{font-size:11px;font-weight:650;padding:4px 9px;background:#eef2ed;border-radius:20px;color:#50635e;white-space:nowrap}.pill.done{color:#00614d;background:#dbf4df}.pill.partial{color:#845114;background:#fff0cf}.section{margin-top:32px;scroll-margin-top:12px}.projects .card{display:flex;flex-direction:column;gap:10px}.projects p{color:var(--dim);font-size:14px;flex:1}.projects a{font-size:14px}.filters{gap:8px;margin:18px 0}.filters>*{padding:9px 12px;border:1px solid #ccd8d0;background:white;border-radius:8px;max-width:100%;font-size:14px}.filters input{flex:1;min-width:140px;cursor:text}.entry{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center}.entry b{display:block}.entry .meta{gap:9px}.entry a{font-size:13px}.entry .links{gap:12px;justify-content:flex-end}.entry .tag{letter-spacing:0}.pager{font-size:14px;margin-top:10px}.pager button{font-weight:bold;color:var(--g)}button:disabled{opacity:.35;cursor:default}.more{font-size:14px;margin-top:16px}summary{cursor:pointer;font-weight:650}details p{margin-top:10px}code{background:#edf3f0;padding:2px 4px;border-radius:4px;overflow-wrap:anywhere}footer{padding-block:25px 45px}.err{color:#883712;margin:12px 0}dialog{border:1px solid var(--line);border-radius:18px;width:min(760px,94vw);max-height:85vh;color:inherit;padding:22px}dialog::backdrop{background:#102b28aa}pre{background:#f1f5f2;padding:14px;overflow:auto;font:13px/1.65 monospace;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}dialog .row{margin-bottom:10px}dialog h3{margin-top:24px}dialog p{white-space:pre-wrap;overflow-wrap:anywhere}#score .track{width:40%;height:8px}#score .row{padding:7px 0;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero svg{opacity:.23}.projects{grid-template-columns:1fr}.entry{grid-template-columns:50px 1fr}.entry .links{grid-column:2;justify-content:start}.stat{padding:16px}header,footer,main{padding-inline:16px}}
+@media(max-width:540px){body{font-size:14px}header{padding-block:14px;gap:12px}nav{gap:14px;font-size:13px}.hero,.card,details{padding:17px}.hero{padding-block:26px}.hero svg{display:none}.stat{padding:12px}.stat strong{font-size:27px}.stat .tag{font-size:10px;letter-spacing:.5px}.stats,.grid{gap:9px}.mat{gap:2px;grid-template-columns:20px repeat(26,1fr)}.mat small{font-size:9px}.mat button{min-height:15px}.filters input{flex-basis:100%}.filters>*{flex:1}.entry{gap:7px}.tag{font-size:10px}.row{gap:9px}.hero .links{gap:12px}}
+</style>
+<header><b><span class="logo">AD</span>Arshdeep Dhaliwal</b><nav><a href="#progress">Progress</a><a href="#work">Projects</a><a href="#log">Lessons</a><a href="https://github.com/arshddha/data-science-journey">GitHub ↗</a></nav></header>
+<main>
+<section class="hero"><svg viewBox="0 0 430 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="art"></svg>
+<div class="tag">Portfolio &nbsp; / &nbsp; Stevens Institute of Technology</div>
+<h1>Applied Data Science</h1>
+<p>I’m Arshdeep, a master’s student and founder of TRELLFLOW. I use retail sales, payment delays and customer reviews to practice turning business questions into testable analyses.</p>
+<div class="links"><a class="cta" href="#log" id="view">Browse lessons ↓</a><a href="https://github.com/arshddha">GitHub profile ↗</a></div></section>
+<div role="status" id="notice">Reading the latest submissions…</div>
+<section id="progress" class="stats"></section>
+<div class="grid">
+<section class="card"><div class="row"><h2>Learning activity</h2><small>26 weeks</small></div>
+<p class="sub">Each column is one week. Select a cell to inspect a lesson.</p>
+<div class="mat" id="map"></div><div class="legend"><span><i class="dot s0"></i>Planned</span><span><i class="dot s1"></i>In progress</span><span><i class="dot s2"></i>Completed</span></div><div id="focus" class="focus"></div></section>
+<section class="card"><h2>Progress by skill</h2><p class="sub">Completed lessons by topic. Select a topic to see the work.</p><div id="skills"></div></section>
+</div>
+<section id="score" class="card" hidden></section>
+<section id="work" class="section"><div class="row"><h2 id="projectTitle">Project milestones</h2><small>Weekly challenges</small></div><div class="projects" id="projects"></div></section>
+<section class="card section" id="log"><div class="row"><h2>Lesson archive</h2><small id="total"></small></div>
+<div class="filters"><input id="search" type="search" placeholder="Search topics or day number" aria-label="Search lessons"><select id="topic" aria-label="Filter topic"><option value="">All topics</option></select><select id="status" aria-label="Filter status"><option value="">All lessons</option><option value="2">Completed</option><option value="1">In progress</option><option value="0">Planned</option></select><button id="reset">Reset</button></div>
+<div id="rows"></div><div class="row pager"><button id="prev">← Previous</button><small id="page"></small><button id="next">Next →</button></div></section>
+<details class="more"><summary>How progress is measured</summary><p>Only submitted practice copies count. Worked examples and untouched templates earn no credit. Filling all original answer cells marks a day complete. Partial attempts remain visible. This measures participation, not correctness or proficiency. Written answers can be Python comments. Time, support and weekly scores are self-reported when provided. No time is inferred from the schedule.</p><p>Lesson prompts, examples and this dashboard were created with AI assistance. Practice records use synthetic data unless otherwise stated. Open a submission to review the work directly.</p></details>
+<details class="more" id="submit"><summary>How to submit a lesson</summary>
+<p>In Colab, save a personal copy to Drive. Complete the blank answer cells under the original headings. Keep printed output and remove any private data before publishing. Use <b>File → Save a copy in GitHub</b> or upload the downloaded notebook to <b>arshddha/data-science-journey</b> on <b>main</b>.</p>
+<p>Day 1 goes in <code>01-python-fundamentals/day-001-practice.ipynb</code>. From Day 2, keep one working copy per week. Save Week 1 as <code>week-01-practice.ipynb</code> in the repository root and update that same copy each day. Keep earlier answers in the file. The dashboard also accepts individual files such as <code>submissions/day-007-practice.ipynb</code> with the original day heading and cells.</p>
+<p>Optional entries in the day’s final reflection or answer comments, one per line, are <code>Minutes: 90</code>, <code>Support: independent</code> (or guided or AI-assisted), and on review days <code>Score: 84/100</code>. Include only your actual time and results. Refresh after GitHub Pages finishes publishing.</p></details>
+<footer class="row"><span>Arshdeep Dhaliwal · Applied Data Science</span><a href="https://github.com/arshddha/data-science-journey/commits/main/">Commit history ↗</a></footer>
+</main>
+<dialog id="reader"><div class="row"><h2 id="readTitle"></h2><button onclick="el('reader').close()">Close ×</button></div><div id="body"></div></dialog>
+<script type="application/json" id="manifest">[{% for f in site.static_files %}{% if f.extname == '.ipynb' and f.name contains '-practice' %}{{ f.path | jsonify | replace: "<", "%3C" }},{% endif %}{% endfor %}null]</script>
+<script>
+const course=[["Python decisions", "week-01.ipynb", ["Printing, types and retail profit", "Naming and formatting", "Converting messy inputs", "Conditions and boundaries", "Combining business rules", "Weekly review • Python decisions"], "Build a store receipt with quantity, unit price, costs and a discount for purchases of 100 or more. Show gross sales, discount, net sales and profit."], ["Collections and loops", "week-02.ipynb", ["Lists and positions", "For loops", "Running totals", "Dictionaries", "Lists of records", "Weekly review • Collections and loops"], "Given balances [30,0,120,80,0,50], produce a report with open count, open total, average open balance and the largest balance."], ["Reusable Python", "week-03.ipynb", ["Functions and return", "Validation and exceptions", "Grouping with dictionaries", "Reading CSV text", "Testing small functions", "Weekly review • Reusable Python"], "Build a function that takes a CSV string of shop,amount,paid and returns outstanding balances by shop. Include two invoices for the same shop."], ["Excel foundations", "week-04.ipynb", ["Cells and formulas", "Relative and fixed references", "Range summaries", "IF and safe division", "Tables and filters", "Weekly review • Excel foundations"], "Create a five-row sales sheet with item, units, price, revenue and cost. Include total revenue, gross profit and profit margin."], ["Excel reporting", "week-05.ipynb", ["Conditional totals", "Exact lookups", "Text cleanup", "Pivot tables", "Charts that answer questions", "Weekly review • Excel reporting"], "Create a sales report for two stores and two weeks. Include a separate lookup table, conditional totals, a pivot table and one chart."], ["SQL foundations", "week-06.ipynb", ["SELECT and FROM", "Calculated columns", "WHERE filters", "Sorting and limits", "CASE classifications", "Weekly review • SQL foundations"], "Write a call list with invoice ID, shop and open dollars. Exclude paid and current bills. Sort oldest first with an ID tie-breaker."], ["SQL summaries", "week-07.ipynb", ["Aggregate functions", "GROUP BY", "HAVING", "Conditional sums", "Weighted rates", "Weekly review • SQL summaries"], "Produce a store summary with invoice count, open invoice count, open dollars and overdue dollars."], ["SQL joins and data quality", "week-08.ipynb", ["Inner joins", "Left joins", "Missing values", "Join multiplication", "Common table expressions", "Weekly review • SQL joins and data quality"], "Join shops to invoice summaries and produce one row per region with store count and outstanding dollars."], ["SQL windows and interviews", "week-09.ipynb", ["Subqueries", "Window totals", "Ranking ties", "Running totals", "LAG and comparisons", "Weekly review • SQL windows and interviews"], "Construct a ranked list of open invoices per region with running overdue dollars. State how you treat current invoices."], ["Pandas basics", "week-10.ipynb", ["DataFrames and columns", "Boolean masks", "Vector arithmetic", "Sorting and selection", "Grouped aggregation", "Weekly review • Pandas basics"], "Build a weekly sales and profit table. Identify each shop's most profitable week and explain any ties."], ["Cleaning business data", "week-11.ipynb", ["Inspecting imports", "Normalizing text", "Parsing currency", "Missing data", "Duplicate keys", "Weekly review • Cleaning business data"], "Clean a table with inconsistent names, currency strings, missing values and duplicated IDs. Report accepted and rejected row counts."], ["Joining and reshaping", "week-12.ipynb", ["Merging tables", "Stacking rows", "Pivoting", "Melting columns", "Time differences", "Weekly review • Joining and reshaping"], "Combine shop results with a two-region lookup. Report changes in sales by region using a week-by-week table."], ["Retail jackpot study", "week-13.ipynb", ["Building a study table", "Scatter plots", "Binning observations", "Correlation", "Forecast baselines", "Weekly review • Retail jackpot study"], "Create a synthetic weekly jackpot study with at least eight observations. Plot sales against jackpot, report a grouped difference and explain one possible confounder."], ["Descriptive statistics", "week-14.ipynb", ["Mean and median", "Variance and standard deviation", "Percentiles and IQR", "Standard scores", "Distribution shape", "Weekly review • Descriptive statistics"], "Summarize delivery times [18,22,21,25,19,85,20,24]. Recommend a typical time and a measure of variability."], ["Probability and sampling", "week-15.ipynb", ["Empirical probability", "Conditional probability", "Random sampling", "Simulating counts", "Sampling variability", "Weekly review • Probability and sampling"], "Estimate the share of overdue invoices in a simulated population. Compare a random sample with one drawn only from high-balance accounts."], ["Inference and experiments", "week-16.ipynb", ["Confidence intervals", "Bootstrap uncertainty", "Hypothesis testing", "A/B effect sizes", "Repeated testing", "Weekly review • Inference and experiments"], "Compare independent simulated checkout times for two versions of a store app. Report a mean difference, uncertainty interval and operational recommendation."], ["Business reporting", "week-17.ipynb", ["Report data models", "Measures and filter context", "Margin measures", "Slicers and interactions", "Designing comparisons", "Weekly review • Business reporting"], "Build a one-page sales report with revenue, margin, a weekly trend and a shop comparison. Document the source grain and filters."], ["Dashboard quality and storytelling", "week-18.ipynb", ["Power Query cleanup", "Comparing periods", "Contribution to change", "Report reconciliation", "Decision summaries", "Weekly review • Dashboard quality and storytelling"], "Produce a one-page review of sales and profit with a title stating the key finding. Add a methodology note and a reconciliation table."], ["Regression fundamentals", "week-19.ipynb", ["Features and targets", "Training and evaluation", "Constant baselines", "Linear regression", "Residuals and error", "Weekly review • Regression fundamentals"], "Fit a simple model of payment delay from prior lateness using simulated invoices. Compare its error to a constant baseline on unseen rows."], ["Classification and thresholds", "week-20.ipynb", ["Binary outcomes", "Logistic regression", "Confusion matrices", "Precision and recall", "Threshold economics", "Weekly review • Classification and thresholds"], "Fit logistic regression to predict simulated late invoices. Show a confusion matrix and compare two cutoffs using a stated cost for missed cases and unnecessary calls."], ["Trees and model validation", "week-21.ipynb", ["Decision trees", "Overfitting", "Random forests", "Cross-validation", "Pipelines", "Weekly review • Trees and model validation"], "Compare a shallow tree, a random forest and a majority baseline on the same validation data. Use recall and the total number of alerts."], ["Payment risk project", "week-22.ipynb", ["Operational baselines", "Capacity limits", "Calibration checks", "Error analysis", "Monitoring drift", "Weekly review • Payment risk project"], "Write a short model report covering known-at-issue features, baseline, split, validation metrics, capacity and limitations. Use simulated data only."], ["Review text analysis", "week-23.ipynb", ["Inspecting review data", "Text normalization", "Tokens and frequencies", "Keyword labels", "Comparing topic shares", "Weekly review • Review text analysis"], "Create a transparent complaint report for the nine practice reviews. Compare topic shares by app and quote only the invented examples."], ["Text features and evaluation", "week-24.ipynb", ["Bag of words", "Bigrams and negation", "TF-IDF weights", "A text classification pipeline", "Reviewing label errors", "Weekly review • Text features and evaluation"], "Build a small review classification demonstration with a keyword baseline and one vectorized model. Include labels, a confusion matrix, two error cases or edge cases and caveats."], ["Timed technical interviews", "week-25.ipynb", ["Python interview • frequency counts", "SQL interview • top per group", "Pandas interview • summary table", "Spreadsheet interview • reconciliation", "Product interview • funnel metrics", "Weekly review • Timed technical interviews"], "Simulate a 40-minute analyst interview. Use the SQL setup to rank shops by overdue dollars, then summarize the result in Python and give a 90-second explanation."], ["Final portfolio and mock interview", "week-26.ipynb", ["Scoping a case study", "Data quality gate", "Reproducible analysis", "Presenting results", "Defending your work", "Weekly review • Final portfolio and mock interview"], "Day 156 final. In 40 minutes use synthetic invoices to answer which three accounts deserve review. Include data checks, a SQL result, a Python cross-check, a business caveat and a short explanation. Link to the saved attempt in your progress log."]];
+const el=id=>document.getElementById(id), root='https://github.com/arshddha/data-science-journey/', gh=root+'blob/main/';
+const areas=['Python','Excel','SQL','Pandas & analysis','Statistics','Reporting & BI','Machine learning','Text analysis','Interviews'];
+const groups=[3,5,9,13,16,18,22,24,26],pad=n=>String(n).padStart(2,'0');
+const days=course.flatMap(([week,file,topics],i)=>topics.map((title,j)=>({n:i*6+j+1,week:i+1,title,topic:areas[groups.findIndex(x=>x>=i+1)],file:i+j===0?'01-python-fundamentals/day-001-variables.ipynb':file,state:0})));
+const labels=['Planned','In progress','Completed'],pill=d=>'<span class="pill '+['','partial','done'][d.state]+'">'+labels[d.state]+'</span>';
+const linkOut=(href,title)=>'<a href="'+href+'" target="_blank" rel="noopener">'+title+' ↗</a>';
+const src=c=>Array.isArray(c.source)?c.source.join(''):String(c.source||'');
+function parse(nb,path){
+ const name=path.split('/').pop(),match=/^(day|week)-(\d{1,3})-practice\.ipynb$/i.exec(name);
+ if(!match)return;
+ const parts=new Map();let cur;
+ for(const c of nb.cells){
+  const h=c.cell_type==='markdown'&&src(c).match(/^#\s+Day\s+(\d+)\b/m);
+  if(h){cur=Number(h[1]);parts.set(cur,[])}
+  if(cur)parts.get(cur).push(c);
+ }
+ let recognized=false;
+ for(const [n,cells] of parts){
+  const d=days[n-1];if(!d||(match[1]==='day'?n:d.week)!==Number(match[2]))continue;
+  recognized=true;
+  const needed=n===1?8:4;
+  let slot=-1,answers=Array.from({length:needed},()=>[]),notes=[];
+  for(const c of cells){
+   const s=src(c).trim();
+   if(c.cell_type==='markdown'){
+    if(n===1){
+     if(/^\*\*Your turn\.\*\* In the empty/.test(s))slot=0;
+     else if(/^You should see 55/.test(s))slot=1;
+     else if(/^\*\*Break it/.test(s))slot=2;
+     else if(/^\*\*Your turn\.\*\* Create/.test(s))slot=3;
+     else if(/^Check for 24/.test(s))slot=4;
+     else if(/^\*\*Your turn\.\*\* Use/.test(s))slot=5;
+     else if(/^## [78] /.test(s))slot=Number(s.charAt(3))-1;
+     else if(/^## |^<details/.test(s))slot=-1;
+    }else{
+     const k=s.match(/^\*\*([4-9])\s/);
+     if(k)slot=+k[1]-(n%6===0?4:5);
+     if(/^<details/.test(s))slot=-1;
+    }
+    if(/reflection|score|support|minutes/i.test(s))notes.push(s);
+   }else if(c.cell_type==='code'&&answers[slot]&&s){
+    answers[slot].push(c);notes.push(s)
+   }
+  }
+  const count=answers.filter(a=>a.length).length;
+  if(!count||count<(d.count||0))continue;
+  const note=notes.join('\n'),minutes=note.match(/^\s*(?:#|[-*])?\s*Minutes:\s*(\d{1,4})\s*$/im),support=note.match(/^\s*(?:#|[-*])?\s*Support:\s*(independent|guided|ai-assisted)\s*$/im),score=note.match(/\bScore\s*:?\s*(\d{1,3})\s*\/\s*100\b/i);
+  Object.assign(d,{count,needed,answers,path,state:count===needed?2:1,minutes:minutes&&+minutes[1]<=1440?+minutes[1]:null,support:support?support[1]:'',score:n%6===0&&count===needed&&score&&+score[1]<=100?+score[1]:null})
+ }
+ if(!recognized)throw Error('Missing day heading')
+}
+
+function work(d){
+ return (d.state?'<button style="color:var(--g);font-weight:650" onclick="readDay('+d.n+')">View work</button> &nbsp; '+linkOut(gh+d.path,'Source'):linkOut(gh+d.file,'Lesson'))
+}
+function readDay(n){
+ const d=days[n-1];el('readTitle').textContent='Day '+n+' · '+d.title;
+ const body=el('body');body.replaceChildren();
+ function add(tag,value){const e=document.createElement(tag);e.textContent=value;body.append(e)}
+ add('p',d.count+' of '+d.needed+' response cells filled · '+(d.support||'Support not recorded'));
+ const prompts=n===1?['Display information','Strings','Debugging','Variables','Arithmetic','Guided practice','Independent challenge','Interview check']:n%6===0?['Interpretation','Retrieval','Timed project','Stress test']:['Guided practice','Verification','Independent challenge','Interview check'];
+ d.answers.forEach((a,i)=>{if(a.length){add('h3',prompts[i]);for(const c of a){add('pre',src(c));for(const o of c.outputs||[]){const value=o.text||o.data?.['text/plain']||o.evalue;if(value)add('p',(Array.isArray(value)?value.join(''):String(value)).slice(0,1600))}}}});
+ const a=document.createElement('a');a.href=gh+d.path;a.textContent='Full notebook and charts ↗';a.target='_blank';a.rel='noopener';body.append(a);el('reader').showModal()
+}
+function focusDay(n){
+ const d=days[n-1];el('focus').innerHTML='<div class="row"><b>Day '+n+' · '+d.title+'</b>'+pill(d)+'</div><div class="links">'+work(d)+' '+(d.state?'':linkOut('https://colab.research.google.com/github/arshddha/data-science-journey/blob/main/'+d.file,'Open in Colab'))+'</div>'
+}
+const track=v=>'<div class="track"><i style="width:'+v+'%"></i></div>';
+let page=0;
+function list(){
+ const term=el('search').value.toLowerCase().trim(),topic=el('topic').value,status=el('status').value;
+ const selected=days.filter(d=>(!topic||topic===d.topic)&&(!status||status==d.state)&&(!term||(/^\d+$/.test(term)?d.n===+term:('day '+d.n+' '+d.title+' '+d.topic).toLowerCase().includes(term))));
+ selected.sort((a,b)=>Number(!!b.state)-Number(!!a.state)||(a.state?b.n-a.n:a.n-b.n));
+ const pages=Math.max(1,Math.ceil(selected.length/8));page=Math.min(page,pages-1);
+ el('total').textContent=selected.length+' lessons';
+ el('rows').innerHTML=selected.slice(page*8,page*8+8).map(d=>'<div class="entry"><span class="tag">Day '+pad(d.n)+'</span><div><b>'+d.title+'</b><div class="meta">'+[d.topic,'Week '+d.week,d.count?d.count+'/'+d.needed+' responses':'',d.minutes?d.minutes+' min':'',d.support,d.score!=null?d.score+'/100':''].filter(Boolean).join(' · ')+'</div></div><div class="links">'+pill(d)+work(d)+'</div></div>').join('')||'<p>No matching lessons. Try another topic or reset the filters.</p>';
+ el('page').textContent=(page+1)+' / '+pages;el('prev').disabled=!page;el('next').disabled=page===pages-1
+}
+function filter(topic='',status=''){el('topic').value=topic;el('status').value=status;el('search').value='';page=0;list();el('log').scrollIntoView()}
+function render(){
+ const done=days.filter(d=>d.state===2),started=days.filter(d=>d.state),timed=started.filter(d=>d.minutes!=null),assess=done.filter(d=>d.n%6===0),scores=assess.filter(d=>d.score!=null);
+ const stats=[['Completed',done.length+'<small> / 156</small>',Math.round(100*done.length/156)+'% of curriculum'],['In progress',started.length-done.length,'Partially filled lessons'],['Study time',timed.length?(timed.reduce((v,d)=>v+d.minutes,0)/60).toFixed(1)+'<small> h</small>':'—',timed.length?'Logged on '+timed.length+' days':'No time logged'],['Assessments',assess.length+'<small> / 26</small>',scores.length?Math.round(scores.reduce((v,d)=>v+d.score,0)/scores.length)+'% self-scored average':'No scores recorded']];
+ el('progress').innerHTML=stats.map(([l,v,s])=>'<div class="card stat"><div class="tag">'+l+'</div><strong>'+v+'</strong><small>'+s+'</small></div>').join('');
+ let m='<small class="left">W</small>';for(let i=1;i<=26;i++)m+='<small>'+([1,5,10,15,20,26].includes(i)?i:'')+'</small>';
+ for(let j=0;j<6;j++){m+='<small class="left">D'+(j+1)+'</small>';for(let i=0;i<26;i++){const d=days[i*6+j],label='Day '+d.n+' · '+d.title+' · '+labels[d.state];m+='<button title="'+label+'" aria-label="'+label+'" class="s'+d.state+'" onclick="focusDay('+d.n+')"></button>'}}
+ el('map').innerHTML=m;focusDay(started.at(-1)?.n||1);
+ el('skills').innerHTML=areas.map((t,i)=>{const a=days.filter(d=>d.topic===t),n=a.filter(d=>d.state===2).length;return '<button class="skill" onclick="filter(areas['+i+'])"><span class="row"><b>'+t+'</b><small>'+n+' / '+a.length+'</small></span>'+track(100*n/a.length)+'</button>'}).join('');
+ if(scores.length){el('score').hidden=false;el('score').innerHTML='<h2>Weekly assessments</h2><p class="sub">Self-reported scores · select a week to review the answers.</p>'+scores.map(d=>'<div class="row"><button onclick="readDay('+d.n+')">Week '+d.week+' · '+d.topic+'</button>'+track(d.score)+'<strong>'+d.score+'/100</strong></div>').join('')}
+ const featured=assess.length?assess.slice(-3).reverse():[days[5],days[53],days[77]];
+ if(assess.length)el('projectTitle').textContent='Completed challenges';
+ el('projects').innerHTML=featured.map(d=>'<article class="card"><div class="row"><span class="tag">Week '+pad(d.week)+'</span>'+pill(d)+'</div><h3>'+course[d.week-1][0]+'</h3><p>'+course[d.week-1][3]+'</p><div>'+work(d)+'</div></article>').join('');
+ el('topic').innerHTML+=areas.map(t=>'<option>'+t+'</option>').join('');
+ for(const id of ['search','topic','status'])el(id).oninput=()=>{page=0;list()};el('reset').onclick=()=>filter();for(const [id,k] of [['prev',-1],['next',1]])el(id).onclick=()=>{page+=k;list();el('log').scrollIntoView()};list()
+}
+async function boot(){
+ el('art').innerHTML=Array.from({length:23},(_,i)=>'<path d="M 0 '+(235+i*6)+' C 115 '+(275-i*8)+' 200 '+(20+i*10)+' 450 '+(-30+i*8)+'" fill="none" stroke="#94dfb8" stroke-width="1.1" opacity="'+(.16+i*.015)+'"/>').join('');
+ const paths=JSON.parse(el('manifest').textContent).filter(x=>x&&/^\/?(?:[\w-]+\/)*(?:day|week)-\d{1,3}-practice\.ipynb$/i.test(x)).map(x=>x.replace(/^\//,''));
+ let failures=0;
+ await Promise.all(paths.map(async path=>{try{const res=await fetch('./'+path+'?v={{ site.time | date: "%s" }}');if(!res.ok)throw Error();parse(await res.json(),path)}catch{failures++}}));
+ el('notice').textContent=failures?failures+' practice file(s) could not be read. Totals may be incomplete.':'';if(failures)el('notice').className='err';render()
+}
+boot().catch(()=>{el('notice').textContent='Could not load progress. Please refresh or open GitHub to inspect the notebooks.'})
+</script>
+</html>
