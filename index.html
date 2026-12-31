@@ -61,11 +61,39 @@ const days=course.flatMap(([week,file,topics],i)=>topics.map((title,j)=>({n:i*6+
 const labels=['Planned','In progress','Completed'],pill=d=>'<span class="pill '+['','partial','done'][d.state]+'">'+labels[d.state]+'</span>';
 const linkOut=(href,title)=>'<a href="'+href+'" target="_blank" rel="noopener">'+title+' ↗</a>';
 const src=c=>Array.isArray(c.source)?c.source.join(''):String(c.source||'');
+// History is self-recorded notebook evidence, not a correctness score.
+const answerSource=c=>src(c).replace(/^\s*# portfolio: day=\d+ exercise=\d+[^\n]*(?:\n|$)/,'');
+function readAttempts(nb,week,kind){
+ if(kind==='day')week=Math.ceil(week/6);
+ const found=new Map();
+ for(const cell of nb.cells||[]){
+  const text=(cell.outputs||[]).map(o=>Array.isArray(o.text)?o.text.join(''):typeof o.text==='string'?o.text:'').join('');
+  const marker='PORTFOLIO_ATTEMPTS_V1\n',start=text.indexOf(marker);
+  if(start<0)continue;
+  try{
+   const packet=JSON.parse(text.slice(start+marker.length).trim());
+   if(packet.version!==1||packet.week!==week||!Array.isArray(packet.attempts))continue;
+   for(const a of packet.attempts){
+    if(!a||typeof a.id!=='string'||!Number.isInteger(a.day)||a.day<2||a.day>156||Math.ceil(a.day/6)!==week||!Number.isInteger(a.exercise)||a.exercise<1||a.exercise>(a.day%6===0?5:4)||typeof a.code!=='string'||!['ran','error'].includes(a.status))continue;
+    found.set(a.id,{id:a.id,day:a.day,exercise:a.exercise,at:typeof a.at==='string'?a.at:'',code:a.code.slice(0,50000),code_truncated:!!a.code_truncated,status:a.status,error_type:String(a.error_type||'').slice(0,200),error:String(a.error||'').slice(0,4000),output:String(a.output||'').slice(0,12000)});
+   }
+  }catch(e){/* A missing or incomplete export never becomes invented history. */}
+ }
+ return [...found.values()];
+}
+function changedLines(before,after){
+ const a=before.split('\n'),b=after.split('\n');let first=0,endA=a.length,endB=b.length;
+ while(first<endA&&first<endB&&a[first]===b[first])first++;
+ while(endA>first&&endB>first&&a[endA-1]===b[endB-1]){endA--;endB--}
+ return [...a.slice(first,endA).map(l=>'- '+l),...b.slice(first,endB).map(l=>'+ '+l)].join('\n')||'Code unchanged from the previous run.';
+}
 function parse(nb,path){
  const name=path.split('/').pop(),match=/^(day|week)-(\d{1,3})-practice\.ipynb$/i.exec(name);
  if(!match)return;
+ const attempts=readAttempts(nb,Number(match[2]),match[1]);
  const parts=new Map();let cur;
  for(const c of nb.cells){
+  if(c.metadata?.portfolio_role==='tracking')continue;
   const h=c.cell_type==='markdown'&&src(c).match(/^#\s+Day\s+(\d+)\b/m);
   if(h){cur=Number(h[1]);parts.set(cur,[])}
   if(cur)parts.get(cur).push(c);
@@ -74,12 +102,12 @@ function parse(nb,path){
  for(const [n,cells] of parts){
   const d=days[n-1];if(!d||(match[1]==='day'?n:d.week)!==Number(match[2]))continue;
   recognized=true;
-  const needed=n===1?8:4;
+  const needed=n===1?8:n%6===0?5:4;
   let slot=-1,answers=Array.from({length:needed},()=>[]),notes=[];
   const instructions=[],steps=answers.map(()=>[]),reflection=[],contexts=[];
   let example=null,context='',reflecting=false;
   for(const c of cells){
-   const s=src(c).trim();
+   const s=answerSource(c).trim();
    if(c.cell_type==='markdown'){
     const prev=slot;
     if(n===1){
@@ -115,7 +143,7 @@ function parse(nb,path){
   const count=answers.filter(a=>a.length).length;
   if(!count||count<(d.count||0))continue;
   const note=notes.join('\n'),minutes=note.match(/^\s*(?:#|[-*])?\s*Minutes:\s*(\d{1,4})\s*$/im),support=note.match(/^\s*(?:#|[-*])?\s*Support:\s*(independent|guided|ai-assisted)\s*$/im),score=note.match(/\bScore\s*:?\s*(\d{1,3})\s*\/\s*100\b/i);
-  Object.assign(d,{count,needed,answers,instructions,steps,reflection,contexts,path,state:count===needed?2:1,minutes:minutes&&+minutes[1]<=1440?+minutes[1]:null,support:support?support[1]:'',score:n%6===0&&count===needed&&score&&+score[1]<=100?+score[1]:null})
+  Object.assign(d,{attempts:attempts.filter(a=>a.day===n),count,needed,answers,instructions,steps,reflection,contexts,path,state:count===needed?2:1,minutes:minutes&&+minutes[1]<=1440?+minutes[1]:null,support:support?support[1]:'',score:n%6===0&&count===needed&&score&&+score[1]<=100?+score[1]:null})
  }
  if(!recognized)throw Error('Missing day heading')
 }
@@ -128,7 +156,7 @@ function readDay(n){
  const body=el('body');body.replaceChildren();
  function add(tag,value){const e=document.createElement(tag);e.textContent=value;body.append(e)}
  add('p',d.count+' of '+d.needed+' response cells filled · '+(d.support||'Support not recorded'));
- const prompts=n===1?['Display information','Strings','Debugging','Variables','Arithmetic','Guided practice','Independent challenge','Interview check']:n%6===0?['Interpretation','Retrieval','Timed project','Stress test']:['Guided practice','Verification','Independent challenge','Interview check'];
+ const prompts=n===1?['Display information','Strings','Debugging','Variables','Arithmetic','Guided practice','Independent challenge','Interview check']:n%6===0?['Interpretation','Retrieval','Timed project','Stress test','Interview check']:['Guided practice','Verification','Independent challenge','Interview check'];
  const put=(parent,tag,value,cls='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=value;parent.append(e);return e};
  const label=(parent,t)=>put(parent,'div',t,'tag');
  function prose(parent,s){
@@ -163,25 +191,36 @@ function readDay(n){
    put(details,'summary','Lesson context and example');
    prose(details,ref.context);put(details,'pre',ref.example)
   }
-  if(n===1&&i===2){
-   const guide=put(part,'div','','trace');
-   label(guide,'Error walkthrough · reconstructed examples');
-   put(guide,'code','print(Open)');
-   put(guide,'p','NameError — Python looks for a variable named Open. Without a definition, that lookup fails. Quotes tell Python to display the word itself.');
-   put(guide,'code','print("Open"');
-   put(guide,'p','SyntaxError — The opening parenthesis has no match. Adding the closing ) completes the call.');
-   put(guide,'small','The notebook saved the corrected line below. These examples illustrate the instructions.');
-  }
   let num=0;
   for(const c of d.steps[i]){
    if(c.cell_type==='markdown'){label(part,'Submitted notes');prose(part,src(c));continue}
    num++;label(part,a.length>1?'Submitted cell '+num+' of '+a.length:'Submitted code');
-   put(part,'pre',src(c).trimEnd(),'solution');
+   put(part,'pre',answerSource(c).trimEnd(),'solution');
    for(const o of c.outputs||[]){
     const value=o.text||o.data?.['text/plain']||o.evalue;
     if(value){label(part,o.ename?'Saved error · '+o.ename:'Saved output');put(part,'pre',(Array.isArray(value)?value.join(''):String(value)).trimEnd().slice(0,1600),o.ename?'failure':'result')}
    }
   }
+  const history=(d.attempts||[]).filter(a=>a.exercise===i+1);
+  if(history.length){
+   const details=put(part,'details','','reference');
+   put(details,'summary','Actual attempts · '+history.length+' recorded runs');
+   put(details,'p','Captured when these marked cells ran. Errors may be deliberate tests. “Ran without an error” does not establish correctness. Timestamps are run times, not active study time.');
+   let previous=null;
+   history.forEach((a,j)=>{
+    const item=put(details,'section','','trace');
+    put(item,'h4','Attempt '+(j+1)+' · '+(a.status==='error'?a.error_type||'Error':'Ran without an error'));
+    const date=new Date(a.at);if(!Number.isNaN(date.getTime()))put(item,'small',date.toLocaleString());
+    const code=answerSource({source:a.code});
+    if(previous!==null){label(item,'Changed since previous run (− removed, + added)');put(item,'pre',changedLines(previous,code))}
+    label(item,'Code that ran');put(item,'pre',code);
+    if(a.code_truncated)put(item,'small','Recorded code was limited to 50,000 characters.');
+    if(a.status==='error'){label(item,'Captured error');put(item,'pre',a.error_type+': '+a.error,'failure')}
+    if(a.output){label(item,'Captured text output (up to 12,000 characters)');put(item,'pre',a.output.replace(/\x1b\[[0-9;]*m/g,''),'result')}
+    previous=code;
+   });
+   put(details,'small','The saved final cell above can differ from the last run. Read the submitted notes and reflection for the learner’s explanation.');
+  }else put(part,'small','No recorded attempt history was included for this exercise. The saved code and output above are the available evidence.');
  });
  if(d.reflection.length){const r=section('Reflection');d.reflection.forEach(s=>prose(r,s))}
  const a=document.createElement('a');a.href=gh+d.path;a.textContent='Full notebook and charts ↗';a.target='_blank';a.rel='noopener';body.append(a);el('reader').showModal();el('reader').scrollTop=0
