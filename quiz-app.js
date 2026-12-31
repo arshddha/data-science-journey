@@ -46,9 +46,9 @@ async function loadDay(day){
  try{const response=await fetch('quiz-results/'+filename(current.day)+'?v='+Date.now(),{cache:'no-store'});if(response.ok){remote=G.valid(await response.json());if(remote.day!==current.day)throw Error('Wrong day in published file.')}else if(response.status!==404)throw Error('Could not check published records.');}
  catch(e){canPublish=false;notice('Published results could not be checked. You can keep working, but reload successfully before exporting so earlier attempts are preserved.',true);}
  try{packet=G.merge(remote,local?.packet,current.day)}catch(e){packet=remote;notice('The local result file could not be read. Your published results are preserved.',true);}
- if(remote.attempts.length){$('published').hidden=false;$('publishedSummary').replaceChildren();const o=G.ordered(remote);put($('publishedSummary'),'p','First attempt: '+G.label(o[0]));put($('publishedSummary'),'p','Latest attempt: '+G.label(o.at(-1)));}
+ if(remote.attempts.length){$('published').hidden=false;$('legacyNote').hidden=current.day!==1;$('publishedSummary').replaceChildren();const o=G.ordered(remote);put($('publishedSummary'),'p','First attempt: '+G.label(o[0]));put($('publishedSummary'),'p','Latest attempt: '+G.label(o.at(-1)));}
  const saved=local?.draft?.version===current.version?local.draft:null;
- if(saved||!packet.attempts.some(a=>a.quiz_version===current.version))showForm(saved);
+ if(saved||!packet.attempts.length)showForm(saved);
  showRecords();if(canPublish)notice('Drafts save in this browser. Submitted answers unlock feedback.');
 }
 $('quizForm').addEventListener('input',()=>saveLocal(draft()));
