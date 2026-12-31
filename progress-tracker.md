@@ -48,3 +48,9 @@ Unexecuted edits and unmarked cells are not recorded. Rich charts are available 
 Existing Drive copies do not receive template updates. For your next lesson, start from the updated weekly template and copy it to Drive. If the old copy already contains completed work for that week, retain those answers in the new copy before replacing its GitHub practice file. Do not overwrite earlier completed work with blank cells.
 
 If Drive cannot mount, resolve that before starting. If a later Drive write fails, the recorder warns you and keeps the attempt in memory: run **Prepare submission** before disconnecting. The GitHub save remains a deliberate action; the tracker never publishes directly.
+
+## Quiz grades
+
+Each lesson now ends with a quiz link. The quiz webpage saves drafts and attempts in your browser. Submit to reveal feedback, then download `day-NNN.json`. Give the file to ChatGPT for rubric-based written-work review and GitHub publication, or upload it to `quiz-results` to publish the partial automatic score. A lesson notebook and a quiz result are separate submissions; saving only the notebook does not publish the quiz.
+
+The gradebook updates after the result file is committed and Pages deploys. It shows first and latest attempts, topic averages, pending points and reviewer types. See [quiz review instructions](quiz-results/README.md). Quizzes do not execute your submitted code or automatically obtain AI grading.

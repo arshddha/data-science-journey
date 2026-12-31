@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "day": 1,
+  "attempts": [
+    {
+      "id": "day1-original-chat",
+      "quiz_version": "legacy-day1-20q",
+      "submitted_at": "2026-12-31T02:08:07Z",
+      "support": "not recorded",
+      "total_points": 100,
+      "items": [
+        {
+          "id": "1",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "2",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "3",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "4",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "5",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "6",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "7",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "8",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "9",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "10",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "11",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "12",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "13",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "14",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "15",
+          "points": 4,
+          "earned": null,
+          "answer": null,
+          "prompt": "Original multiple-choice question not recovered.",
+          "feedback": "No answer or grade recovered.",
+          "method": "unreviewed",
+          "tag": "Day 1 knowledge"
+        },
+        {
+          "id": "16",
+          "points": 8,
+          "earned": 8,
+          "answer": "business_name = 'TRELLFLOW'\ncustomers = 35\nmonthly_subscription = 149.99\nbusiness_active = True\n\nprint(business_name, type(business_name))\nprint(customers, type(customers))\nprint(monthly_subscription, type(monthly_subscription))\nprint(business_active, type(business_active))",
+          "prompt": "Create TRELLFLOW variables with the requested values and print values and types.",
+          "feedback": "Correct variables and data types.",
+          "method": "AI-reviewed",
+          "tag": "Variables and types"
+        },
+        {
+          "id": "17",
+          "points": 8,
+          "earned": 8,
+          "answer": "Missing an underscore under store name, close parenthesis on revenue, P in price was capital in the revenue line. Prints 150 revenue",
+          "prompt": "Debug the provided code and explain the fixes and revenue.",
+          "feedback": "Correct fixes and revenue. The original faulty snippet is not available in this imported record.",
+          "method": "AI-reviewed",
+          "tag": "Debugging"
+        },
+        {
+          "id": "18",
+          "points": 8,
+          "earned": 7,
+          "answer": "store_name = \"Corner Market\"\nunits = 45\nprice = 12.50\nrevenue = units * price\nprofit = revenue - 375\nmargin = (profit / revenue) * 100\nprint('Revenue', revenue)\nprint('Profit', profit)\nprint('Margin%', margin)",
+          "prompt": "Calculate revenue, profit and margin for Corner Market and round the requested displays to two decimals.",
+          "feedback": "Calculations were correct; requested two-decimal display was omitted.",
+          "method": "AI-reviewed",
+          "tag": "Formatting results"
+        },
+        {
+          "id": "19",
+          "points": 8,
+          "earned": 6,
+          "answer": "inventory = 250\ninventory -= 35\ninventory += 100\ninventory -= 48\ninventory -= 7\nprint(inventory)",
+          "prompt": "Maintain one inventory variable using shorthand updates and print after each event.",
+          "feedback": "Inventory updates were correct; only the final balance was printed instead of every event.",
+          "method": "AI-reviewed",
+          "tag": "Sequential updates"
+        },
+        {
+          "id": "20",
+          "points": 8,
+          "earned": 4,
+          "answer": "jan_sold = 1200\njan_price = 25\njan_cost = 14\nfeb_sold = 1500\nfeb_price = 24\nfeb_cost = 15\n\njan_revenue = jan_sold * jan_price\njan_expenses = jan_cost * jan_sold\njan_profit = jan_revenue - jan_expenses\njan_margin = (jan_revenue / jan_expenses) * 100\n\nfeb_revenue = feb_sold * feb_price\nfeb_expenses = feb_cost * feb_sold\nfeb_profit = feb_revenue - feb_expenses\nfeb_margin = (feb_revenue / feb_expenses) * 100\n\nprofit_change = feb_profit - jan_profit\n\nprint('Jan Revenue', jan_revenue)\nprint('Jan Costs', jan_cost)\nprint('Jan Profit', jan_profit)\nprint('Jan Margin%', jan_margin)\nprint('Feb Revenue', feb_revenue)\nprint('Feb Costs', feb_cost)\nprint('Feb Profit', feb_profit)\nprint('Feb Margin%', feb_margin)\nprint('Profit Change', profit_change)",
+          "prompt": "Compare January and February revenue, total costs, profit, margin and profit change, including fixed expenses and an explanation.",
+          "feedback": "Fixed expenses were omitted. Margin must be profit divided by revenue; the costs labels printed per-unit cost rather than total expenses.",
+          "method": "AI-reviewed",
+          "tag": "Profit and margin"
+        }
+      ],
+      "source": "Imported from the original Day 1 chat quiz and its recorded AI grading. Prompts are recovered summaries, not reconstructed original questions. Line wrapping was normalized in submitted code.",
+      "corrections": [
+        {
+          "question_id": "20",
+          "at": "2026-12-31T02:12:02Z",
+          "earned": 6,
+          "points": 8,
+          "method": "AI-reviewed",
+          "answer": "jan_sold = 1200\njan_price = 25\njan_cost = 14\njan_fixed_expenses = 5000\nfeb_sold = 1500\nfeb_price = 24\nfeb_cost = 15\nfeb_fixed_expenses = 6000\n\njan_revenue = jan_sold * jan_price\njan_expenses = jan_cost * jan_sold\njan_profit = jan_revenue - jan_expenses - jan_fixed_expenses\njan_margin = (jan_revenue / jan_expenses) * 100\n\nfeb_revenue = feb_sold * feb_price\nfeb_expenses = feb_cost * feb_sold\nfeb_profit = feb_revenue - feb_expenses - feb_fixed_expenses\nfeb_margin = (feb_revenue / feb_expenses) * 100\n\nprofit_change = feb_profit - jan_profit\n\nprint('Jan Revenue', jan_revenue)\nprint('Jan Costs', jan_cost)\nprint('Jan Profit', jan_profit)\nprint('Jan Margin%', jan_margin)\nprint('Feb Revenue', feb_revenue)\nprint('Feb Costs', feb_cost)\nprint('Feb Profit', feb_profit)\nprint('Feb Margin%', feb_margin)\nprint('Profit Change', profit_change)",
+          "feedback": "Fixed expenses were included. The margin formula and total-cost display still needed correction. This is a single-question correction after feedback, not a new full quiz attempt."
+        }
+      ]
+    }
+  ]
+}

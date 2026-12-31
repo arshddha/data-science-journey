@@ -3,6 +3,8 @@
 **[View the live portfolio and progress dashboard](https://arshddha.github.io/data-science-journey/)** · [How to submit a lesson](progress-tracker.md)
 
 
+**Quizzes for all 156 lessons.** [Open a quiz](https://arshddha.github.io/data-science-journey/quizzes.html?day=2) or [view the gradebook](https://arshddha.github.io/data-science-journey/#grades). First attempts, retakes, automatic scores and rubric feedback are separate from lesson completion. [How quiz submissions and reviews work](quiz-results/README.md).
+
 **Days 2–156: actual attempt history.** Run **Start attempt tracking** in your weekly Colab notebook, work in the marked answer cells, then run **Prepare submission** before saving your practice notebook to GitHub. The dashboard shows the recorded runs, errors and code changes under each exercise. [Submission and recording instructions](progress-tracker.md).
 
 I’m learning to answer business questions with code. My first question is simple. If a store sells more today, did it also earn more profit?

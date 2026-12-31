@@ -1,0 +1,25 @@
+name: Validate quiz gradebook
+on:
+  push:
+    paths:
+      - 'quizzes.json'
+      - 'gradebook.js'
+      - 'quiz-results/**'
+      - 'tests/quiz-grades.cjs'
+      - '.github/workflows/quiz-validation.yml'
+  pull_request:
+    paths:
+      - 'quizzes.json'
+      - 'gradebook.js'
+      - 'quiz-results/**'
+      - 'tests/quiz-grades.cjs'
+      - '.github/workflows/quiz-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate questions, grade calculations and published records
+        run: node tests/quiz-grades.cjs

@@ -22,8 +22,9 @@ layout: null
 .trace{background:#fff7e8}.trace .tag{color:#805006;margin-top:0}.trace code{display:inline-block;margin-top:5px;background:#fff;border:1px solid #ead8b6}
 .exercise table{border-collapse:collapse;width:100%;font-size:14px}.exercise td,.exercise th{padding:6px;text-align:right;border-bottom:1px solid var(--line)}.exercise tr>:first-child{text-align:left}
 @media(max-width:480px){#body{padding:12px 14px}#reader h2{font-size:16px}#reader>.row{padding:12px 14px}}
+.grade-topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:20px}.grade-topic{background:#eaf0e9;border-radius:10px;padding:12px}.grade-topic span,.grade-row small{display:block;font-size:13px;color:var(--dim)}.grade-row{display:grid;grid-template-columns:1fr 1.1fr auto;gap:18px;border-top:1px solid var(--line);padding:16px 0;align-items:center}.grade-values p{font-size:14px}.grade-row a{font-size:14px}@media(max-width:650px){.grade-row{grid-template-columns:1fr;gap:8px}}
 </style>
-<header><b><span class="logo">AD</span>Arshdeep Dhaliwal</b><nav><a href="#progress">Progress</a><a href="#work">Projects</a><a href="#log">Lessons</a><a href="https://github.com/arshddha/data-science-journey">GitHub ↗</a></nav></header>
+<header><b><span class="logo">AD</span>Arshdeep Dhaliwal</b><nav><a href="#progress">Progress</a><a href="#grades">Gradebook</a><a href="#work">Projects</a><a href="#log">Lessons</a><a href="https://github.com/arshddha/data-science-journey">GitHub ↗</a></nav></header>
 <main>
 <section class="hero"><svg viewBox="0 0 430 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="art"></svg>
 <div class="tag">Portfolio &nbsp; / &nbsp; Stevens Institute of Technology</div>
@@ -49,6 +50,13 @@ layout: null
 <p>From Day 2, run <b>Start attempt tracking</b> once each session and connect Drive. Keep the marker comment at the top of each answer cell. Run <b>Prepare submission</b> before every GitHub save and keep its output. It embeds your executed attempts, errors and code changes for the reader’s <b>Actual attempts</b> section. Review the export before publishing. Existing Drive copies need the updated weekly template; preserve any earlier answers when moving them.</p>
 <p>Day 1 goes in <code>01-python-fundamentals/day-001-practice.ipynb</code>. From Day 2, keep one working copy per week. Save Week 1 as <code>week-01-practice.ipynb</code> in the repository root and update that same copy each day. Keep earlier answers in the file. The dashboard also accepts individual files such as <code>submissions/day-007-practice.ipynb</code> with the original day heading and cells.</p>
 <p>Optional entries in the day’s final reflection or answer comments, one per line, are <code>Minutes: 90</code>, <code>Support: independent</code> (or guided or AI-assisted), and on review days <code>Score: 84/100</code>. Include only your actual time and results. Refresh after GitHub Pages finishes publishing.</p></details>
+<section class="section" id="grades" aria-labelledby="gradeTitle"><div class="row"><h2 id="gradeTitle">Quiz gradebook</h2><a href="quizzes.html?day=2">Take a quiz ↗</a></div>
+<p class="sub">First attempts, retakes and feedback · 100 points per quiz · Separate from lesson completion</p>
+<div class="stats" id="gradeStats"></div><p id="gradeNotice" role="status">Loading published grades…</p>
+<details class="more"><summary>Scoring and review</summary><p>Each quiz has 30 automatically scored knowledge points and 70 rubric-reviewed written points. Feedback is revealed after submission. Grades are self-reported practice evidence, with automatic, AI, human or self-review identified. These are not proctored assessments. Independent and assisted attempts retain their support labels.</p><p>First and latest averages use one fully graded attempt per eligible lesson, with equal weight per lesson. Pending grades are excluded. Corrections remain visible but never rewrite the original score. The original Day 1 quiz used a different 60/40 rubric; its coding results are shown as partial until the missing knowledge answers are recovered.</p></details>
+<div id="gradeTopics" class="grade-topics"></div><details class="more"><summary>Topics to revisit (reviewed items below 70%)</summary><div id="gradeReview"></div></details>
+<div class="filters"><input id="gradeSearch" type="search" aria-label="Search quiz grades" placeholder="Search day or topic"><select id="gradeFilter" aria-label="Filter quiz grades"><option value="recorded">With submitted results</option><option value="all">All 156 quizzes</option><option value="pending">Awaiting full review</option><option value="graded">Fully graded</option></select></div><div id="gradeRows"></div>
+<p class="sub">After each quiz, download its result file. Publish it in <a href="https://github.com/arshddha/data-science-journey/tree/main/quiz-results">quiz-results</a> or provide it to ChatGPT for rubric review and publication. Browser drafts are private to that browser and do not update this public gradebook.</p></section>
 <footer class="row"><span>Arshdeep Dhaliwal · Applied Data Science</span><a href="https://github.com/arshddha/data-science-journey/commits/main/">Commit history ↗</a></footer>
 </main>
 <dialog id="reader"><div class="row"><h2 id="readTitle"></h2><button onclick="el('reader').close()">Close ×</button></div><div id="body"></div></dialog>
@@ -94,7 +102,7 @@ function parse(nb,path){
  const attempts=readAttempts(nb,Number(match[2]),match[1]);
  const parts=new Map();let cur;
  for(const c of nb.cells){
-  if(c.metadata?.portfolio_role==='tracking')continue;
+  if(['tracking','quiz'].includes(c.metadata?.portfolio_role))continue;
   const h=c.cell_type==='markdown'&&src(c).match(/^#\s+Day\s+(\d+)\b/m);
   if(h){cur=Number(h[1]);parts.set(cur,[])}
   if(cur)parts.get(cur).push(c);
@@ -150,7 +158,7 @@ function parse(nb,path){
 }
 
 function work(d){
- return (d.state?'<button style="color:var(--g);font-weight:650" onclick="readDay('+d.n+')">View work</button> &nbsp; '+linkOut(gh+d.path,'Source'):linkOut(gh+d.file,'Lesson'))
+ return (d.state?'<button style="color:var(--g);font-weight:650" onclick="readDay('+d.n+')">View work</button> &nbsp; '+linkOut(gh+d.path,'Source'):linkOut(gh+d.file,'Lesson'))+' &nbsp; '+linkOut('quizzes.html?day='+d.n,'Quiz')
 }
 function readDay(n){
  const d=days[n-1];el('readTitle').textContent='Day '+n+' · '+d.title;
@@ -249,7 +257,7 @@ function render(){
  for(let j=0;j<6;j++){m+='<small class="left">D'+(j+1)+'</small>';for(let i=0;i<26;i++){const d=days[i*6+j],label='Day '+d.n+' · '+d.title+' · '+labels[d.state];m+='<button title="'+label+'" aria-label="'+label+'" class="s'+d.state+'" onclick="focusDay('+d.n+')"></button>'}}
  el('map').innerHTML=m;focusDay(started.at(-1)?.n||1);
  el('skills').innerHTML=areas.map((t,i)=>{const a=days.filter(d=>d.topic===t),n=a.filter(d=>d.state===2).length;return '<button class="skill" onclick="filter(areas['+i+'])"><span class="row"><b>'+t+'</b><small>'+n+' / '+a.length+'</small></span>'+track(100*n/a.length)+'</button>'}).join('');
- if(scores.length){el('score').hidden=false;el('score').innerHTML='<h2>Weekly assessments</h2><p class="sub">Self-reported scores · select a week to review the answers.</p>'+scores.map(d=>'<div class="row"><button onclick="readDay('+d.n+')">Week '+d.week+' · '+d.topic+'</button>'+track(d.score)+'<strong>'+d.score+'/100</strong></div>').join('')}
+ if(scores.length){el('score').hidden=false;el('score').innerHTML='<h2>Weekly project self-scores</h2><p class="sub">Self-reported scores · select a week to review the answers.</p>'+scores.map(d=>'<div class="row"><button onclick="readDay('+d.n+')">Week '+d.week+' · '+d.topic+'</button>'+track(d.score)+'<strong>'+d.score+'/100</strong></div>').join('')}
  const featured=assess.length?assess.slice(-3).reverse():[days[5],days[53],days[77]];
  if(assess.length)el('projectTitle').textContent='Completed challenges';
  el('projects').innerHTML=featured.map(d=>'<article class="card"><div class="row"><span class="tag">Week '+pad(d.week)+'</span>'+pill(d)+'</div><h3>'+course[d.week-1][0]+'</h3><p>'+course[d.week-1][3]+'</p><div>'+work(d)+'</div></article>').join('');
@@ -265,4 +273,6 @@ async function boot(){
 }
 boot().catch(()=>{el('notice').textContent='Could not load progress. Please refresh or open GitHub to inspect the notebooks.'})
 </script>
+<script type="application/json" id="gradesManifest">[{% for f in site.static_files %}{% if f.extname == '.json' and f.path contains '/quiz-results/' %}{{ f.path | jsonify }},{% endif %}{% endfor %}null]</script>
+<script src="gradebook.js"></script><script src="gradebook-page.js"></script>
 </html>
