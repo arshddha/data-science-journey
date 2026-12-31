@@ -51,6 +51,4 @@ If Drive cannot mount, resolve that before starting. If a later Drive write fail
 
 ## Quiz grades
 
-Each lesson now ends with a quiz link. The quiz webpage saves drafts and attempts in your browser. Submit to reveal feedback, then download `day-NNN.json`. Give the file to ChatGPT for rubric-based written-work review and GitHub publication, or upload it to `quiz-results` to publish the partial automatic score. A lesson notebook and a quiz result are separate submissions; saving only the notebook does not publish the quiz.
-
-The gradebook updates after the result file is committed and Pages deploys. It shows first and latest attempts, topic averages, pending points and reviewer types. See [quiz review instructions](quiz-results/README.md). Quizzes do not execute your submitted code or automatically obtain AI grading.
+Connect GitHub on the quiz page before submitting. **Submit & publish to GitHub** saves that attempt and its automatic score publicly. Once GitHub Pages updates, the gradebook shows the result. Ask ChatGPT to review your saved Day number on GitHub for the written points. Practice mode stays local.
